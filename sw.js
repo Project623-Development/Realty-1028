@@ -1,4 +1,4 @@
-const C='realty1028-v031-cloud';
+const C='realty1028-v032-backup-celebrate';
 const ASSETS=['./index.html','./manifest.json','./icon.png','./dashboard.webp','./dashboard-pink.webp','./dashboard-rose.webp','./dashboard-gold.webp','./dashboard-silver.webp','./dashboard-blue.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('realty1028-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
